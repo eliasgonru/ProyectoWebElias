@@ -1,0 +1,588 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Oswald", Arial, sans-serif;
+    color: #222;
+    background-color: #eeeeee;
+    background-image: url("imagenes/fondogymshark3.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    cursor: url("cursores/sharkblackandblue.cur"), auto;
+}
+
+a {
+    cursor: url("cursores/sharkwhite.cur"), pointer;
+}
+
+input[type="submit"],
+input[type="reset"],
+button {
+    cursor: url("cursores/sharkblack.cur"), pointer;
+}
+
+.contenido {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    border-radius: 8px;
+}
+
+.seccion {
+    animation: aparecer 0.8s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.titulo-seccion {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 3px #aaaaaa;
+}
+
+.subtitulo {
+    text-align: center;
+    margin: 25px 0 15px;
+}
+
+.texto-centro {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.limpiar {
+    clear: both;
+}
+
+/* cabecera y logotipos */
+header {
+    background-color: #080808;
+    color: white;
+}
+
+.cabecera {
+    min-height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    padding: 15px;
+}
+
+.logo-principal {
+    width: 105px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.logo-secundario {
+    width: 85px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.titulo-cabecera {
+    text-align: center;
+}
+
+.titulo-cabecera h1 {
+    font-size: 3rem;
+    letter-spacing: 5px;
+    text-shadow: 3px 3px 5px #777777;
+}
+
+.titulo-cabecera p {
+    letter-spacing: 5px;
+}
+
+/*menú horizontal*/
+nav {
+    display: grid;
+    grid-auto-flow: column;
+    text-align: center;
+    background: linear-gradient(to right, #222222, #555555, #222222);
+}
+
+nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 17px 10px;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+nav a:hover {
+    background-color: white;
+    color: black;
+}
+
+/*portada e imagen de fondo*/
+.portada {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.75)),
+                      url("imagenes/0.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.texto-portada h2 {
+    font-size: 3rem;
+    text-shadow: 3px 3px 6px black;
+}
+
+.texto-portada p {
+    font-size: 1.3rem;
+    margin: 10px 0 25px;
+    text-shadow: 2px 2px 4px black;
+}
+
+.boton {
+    display: inline-block;
+    background-color: rgb(56, 146, 173);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.boton:hover {
+    background-color: #666666;
+    transform: scale(1.05);
+    color: rgb(96, 218, 255);
+}
+
+/* TEXTO EN COLUMNAS */
+.descripcion {
+    column-count: 3;
+    column-gap: 30px;
+    column-rule: 1px solid #999999;
+    text-align: justify;
+    line-height: 1.7;
+}
+
+.descripcion::first-letter {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/*listas*/
+.dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.caja-lista {
+    background-color: #eeeeee;
+    padding: 20px 35px;
+    border-left: 5px solid #111111;
+}
+
+.caja-lista h3 {
+    margin-bottom: 12px;
+}
+
+.caja-lista ol,
+.caja-lista ul {
+    padding-left: 25px;
+    line-height: 1.8;
+}
+
+/*productos con cajas flotantes*/
+.producto {
+    float: left;
+    width: 23%;
+    margin: 1%;
+    padding: 12px;
+    text-align: center;
+    background-color: #f1f1f1;
+    box-shadow: 2px 3px 8px #bbbbbb;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-8px);
+    box-shadow: 3px 8px 15px #888888;
+}
+
+.producto img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.producto h3 {
+    margin: 10px 0;
+}
+
+.precio {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/*galeria*/
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    box-shadow: 2px 3px 7px #777777;
+    transition: transform 0.4s, opacity 0.4s, filter 0.4s;
+}
+
+.galeria img:hover {
+    transform: scale(1.06);
+    opacity: 0.8;
+    filter: contrast(1.2);
+}
+
+/*videos y audio*/
+.videos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.videos video {
+    width: 100%;
+    box-shadow: 2px 3px 8px #888888;
+}
+
+audio {
+    display: block;
+    width: 70%;
+    margin: 15px auto;
+}
+
+/*l atabla de tallas*/
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-image: linear-gradient(to bottom, #eeeeee, white);
+    border: 2px solid black;
+}
+
+caption {
+    padding: 10px;
+    font-weight: bold;
+    caption-side: bottom;
+}
+
+th {
+    background-color: black;
+    color: white;
+    padding: 12px;
+    text-transform: uppercase;
+}
+
+td {
+    text-align: center;
+    padding: 12px;
+    border: 1px solid #999999;
+}
+
+tr:nth-child(even) {
+    background-color: #dddddd;
+}
+
+tr:hover {
+    background-color: #bbbbbb;
+}
+
+/*ejemplo de how to: imagen que sobre el raton aparece un texto*/
+.contenedor-howto {
+    position: relative;
+    width: 50%;
+    max-width: 700px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.contenedor-howto img {
+    display: block;
+    width: 100%;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transition: opacity 0.5s;
+    text-align: center;
+}
+
+.contenedor-howto:hover .overlay {
+    opacity: 1;
+}
+
+.overlay h3 {
+    font-size: 2rem;
+    text-shadow: 2px 2px 4px black;
+}
+
+.nota-howto {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.nota-howto a {
+    color: #111111;
+    font-weight: bold;
+}
+
+/*formulario*/
+.contacto {
+    width: 80%;
+    max-width: 700px;
+    margin: auto;
+    padding: 25px;
+    background-color: #111111;
+    border: 4px solid black;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+}
+
+.formulario label {
+    color: white;
+    margin-top: 12px;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #999999;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+}
+
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+    outline: 3px solid #888888;
+    background-color: #eeeeee;
+}
+
+.formulario .aceptar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.formulario .aceptar input {
+    width: auto;
+}
+
+.botones-formulario {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.botones-formulario input {
+    width: 50%;
+    background: linear-gradient(to bottom, #ffffff, #aaaaaa);
+    color: black;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.botones-formulario input:hover {
+    background: #888888;
+}
+
+/*el mapa el mapa*/
+.mapa {
+    width: 90%;
+    height: 350px;
+    margin: auto;
+    box-shadow: 2px 3px 10px #777777;
+}
+
+.mapa iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/*pseudoclases*/
+::selection {
+    color: white;
+    background-color: #333333;
+}
+
+a:visited {
+    color: inherit;
+}
+
+/*footer*/
+footer {
+    background-color: #080808;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 2;
+}
+
+footer a {
+    color: white;
+}
+
+/*media queries*/
+@media (max-width: 900px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .producto {
+        width: 48%;
+        margin: 1%;
+    }
+
+    .videos {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .descripcion {
+        column-count: 2;
+    }
+}
+
+/* RESPONSIVE: MÓVIL */
+@media (max-width: 600px) {
+    .cabecera {
+        gap: 10px;
+    }
+
+    .logo-principal,
+    .logo-secundario {
+        width: 55px;
+        height: 55px;
+    }
+
+    .titulo-cabecera h1 {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+
+    nav {
+        grid-auto-flow: row;
+        font-size: 1rem;
+    }
+
+    nav a {
+        padding: 12px;
+    }
+
+    .portada {
+        min-height: 300px;
+        padding: 20px;
+    }
+
+    .texto-portada h2 {
+        font-size: 2rem;
+    }
+
+    .contenido {
+        width: 95%;
+        padding: 18px;
+    }
+
+    .titulo-seccion {
+        font-size: 1.5rem;
+    }
+
+    .dos-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .producto {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria img {
+        height: 260px;
+    }
+
+    .videos {
+        grid-template-columns: 1fr;
+    }
+
+    .descripcion {
+        column-count: 1;
+    }
+
+    .contacto,
+    .contenedor-howto,
+    .mapa {
+        width: 100%;
+    }
+
+    audio {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+}
